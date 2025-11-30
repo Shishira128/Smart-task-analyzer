@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Task Analyzer</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <h1>⚡ Smart Task Analyzer</h1>
+    <p>Prioritize smarter with AI-based task scoring.</p>
+  </header>
+
+  <div class="container">
+
+    <!-- Left -->
+    <div class="panel card">
+      <h2>Add Task</h2>
+
+      <div class="form-group">
+        <label>Title</label>
+        <input id="title" placeholder="Enter task title" />
+      </div>
+
+      <div class="form-group">
+        <label>Due Date</label>
+        <input id="due_date" placeholder="YYYY-MM-DD" />
+      </div>
+
+      <div class="form-group">
+        <label>Importance (1–10)</label>
+        <input id="importance" type="number" min="1" max="10" value="5" />
+      </div>
+
+      <div class="form-group">
+        <label>Estimated Hours</label>
+        <input id="estimated_hours" type="number" step="0.5" value="1" />
+      </div>
+
+      <div class="form-group">
+        <label>Dependencies (IDs comma separated)</label>
+        <input id="dependencies" placeholder="e.g., 1,2" />
+      </div>
+
+      <button class="btn" id="addBtn">Add Task</button>
+
+      <hr>
+
+      <h2>Bulk JSON Input</h2>
+      <textarea id="jsonInput" rows="6" placeholder='[{ "title": "Task A", "due_date": "2025-11-30", "importance": 8, "estimated_hours": 2, "dependencies": [] }]'></textarea>
+
+      <div class="form-group">
+        <label>Strategy</label>
+        <select id="strategy">
+          <option value="smart_balance">Smart Balance</option>
+          <option value="fastest">Fastest Wins</option>
+          <option value="deadline">Deadline Driven</option>
+        </select>
+      </div>
+
+      <button class="btn primary" id="analyzeBtn">Analyze Tasks</button>
+    </div>
+
+    <!-- Right -->
+    <div class="results card">
+      <h2>Results</h2>
+      <div id="results"></div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
